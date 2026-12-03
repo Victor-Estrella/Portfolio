@@ -245,6 +245,11 @@
         text-align: left;
       }
 
+      .sheet li b {
+        font-weight: 600;
+        color: #0b1b3a;
+      }
+
       .sheet li::marker {
         color: #0a0a0a;
       }
@@ -431,7 +436,7 @@
               experience: 'Experiência Profissional',
               complementary: 'Formação Complementar'
             },
-            objective: 'Estágio/Desenvolvedor Júnior em Desenvolvimento de Software',
+            objective: 'Desenvolvedor Front-End / Mobile Júnior (React, React Native)',
             summary:
               'Desenvolvedor Front-End com experiência profissional no desenvolvimento de aplicações web e mobile utilizando React, React Native, Next.js e TypeScript. Atuação na criação de interfaces responsivas, integração com APIs REST, desenvolvimento de novas funcionalidades e manutenção de sistemas. Possuo conhecimentos em JavaScript, Tailwind CSS, Git, Docker e boas práticas como Clean Code e SOLID. Busco contribuir com soluções escaláveis, de qualidade e com foco na experiência do usuário.',
             education: [
@@ -439,13 +444,14 @@
               { title: 'Bacharelado em Engenharia de Software - FIAP', note: 'Conclusão: Agosto/2029' }
             ],
             languages: [
-              'Inglês - Intermediário (leitura técnica e comunicação básica)',
-              'Espanhol - Intermediário (leitura técnica e comunicação básica)'
+              'Inglês - Intermediário',
+              'Espanhol - Intermediário'
             ],
             skills: [
               ['Linguagens', 'HTML, CSS, JavaScript, TypeScript, Python, Java, SQL (Oracle)'],
-              ['Frameworks & Bibliotecas', 'React, React Native, Next.js, Tailwind CSS'],
-              ['Ferramentas', 'Git, Docker, Figma, Expo'],
+              ['Front-End & Mobile', 'React, React Native, Next.js, Vue.js, Tailwind CSS'],
+              ['Back-End', 'Node.js, Java Spring Boot, APIs REST'],
+              ['Ferramentas', 'Git, Docker, Figma, Expo (Expo Router, AsyncStorage)'],
               ['Metodologias & Boas Práticas', 'SOLID, Clean Code']
             ],
             experience: [
@@ -455,15 +461,10 @@
                 role: 'Desenvolvedor Front-End / Mobile (React + React Native + Expo + TypeScript + Tailwind CSS)',
                 products: { label: 'Produtos', text: PRODUCTS },
                 bullets: [
-                  'Desenvolvimento e manutenção de aplicações web e mobile utilizando React, React Native e TypeScript.',
-                  'Desenvolvimento do aplicativo desktop do Pulso.',
-                  'Criação de interfaces modernas, responsivas e reutilizáveis com Tailwind CSS e CSS-in-JS.',
-                  'Integração de APIs REST para comunicação entre frontend e backend.',
-                  'Implementação de novas funcionalidades e evolução contínua dos sistemas.',
-                  'Correção de bugs, manutenção e otimização de performance das aplicações.',
-                  'Componentização de interfaces seguindo boas práticas de desenvolvimento.',
-                  'Colaboração com equipe de backend para entrega de soluções alinhadas aos requisitos do negócio.',
-                  'Versionamento de código com Git e participação no fluxo de desenvolvimento da equipe.'
+                  ['Desenvolvimento', 'Desenvolvo e mantenho aplicações web e mobile em React, React Native (Expo) e TypeScript.'],
+                  ['Interfaces', 'Construo interfaces responsivas e componentes reutilizáveis com Tailwind CSS e CSS-in-JS.'],
+                  ['Integração', 'Integro APIs REST em parceria com o time de back-end, entregando novas funcionalidades alinhadas ao negócio.'],
+                  ['Qualidade', 'Corrijo bugs e otimizo a performance das aplicações, atuando no fluxo de desenvolvimento do time com Git.']
                 ]
               },
               {
@@ -540,7 +541,7 @@
               experience: 'Professional Experience',
               complementary: 'Additional Training'
             },
-            objective: 'Internship / Junior Software Developer',
+            objective: 'Junior Front-End / Mobile Developer (React, React Native)',
             summary:
               'Front-End Developer with professional experience building web and mobile applications with React, React Native, Next.js and TypeScript. Experience creating responsive interfaces, integrating REST APIs, developing new features and maintaining systems. Knowledge of JavaScript, Tailwind CSS, Git, Docker and best practices such as Clean Code and SOLID. Looking to contribute scalable, high-quality solutions with a strong focus on user experience.',
             education: [
@@ -548,13 +549,14 @@
               { title: "Bachelor's Degree in Software Engineering - FIAP", note: 'Expected completion: August 2029' }
             ],
             languages: [
-              'English - Intermediate (technical reading and basic communication)',
-              'Spanish - Intermediate (technical reading and basic communication)'
+              'English - Intermediate',
+              'Spanish - Intermediate'
             ],
             skills: [
               ['Languages', 'HTML, CSS, JavaScript, TypeScript, Python, Java, SQL (Oracle)'],
-              ['Frameworks & Libraries', 'React, React Native, Next.js, Tailwind CSS'],
-              ['Tools', 'Git, Docker, Figma, Expo'],
+              ['Front-End & Mobile', 'React, React Native, Next.js, Vue.js, Tailwind CSS'],
+              ['Back-End', 'Node.js, Java Spring Boot, REST APIs'],
+              ['Tools', 'Git, Docker, Figma, Expo (Expo Router, AsyncStorage)'],
               ['Methodologies & Best Practices', 'SOLID, Clean Code']
             ],
             experience: [
@@ -564,15 +566,10 @@
                 role: 'Front-End / Mobile Developer (React + React Native + Expo + TypeScript + Tailwind CSS)',
                 products: { label: 'Products', text: PRODUCTS },
                 bullets: [
-                  'Development and maintenance of web and mobile applications using React, React Native and TypeScript.',
-                  'Development of the Pulso desktop application.',
-                  'Built modern, responsive and reusable interfaces with Tailwind CSS and CSS-in-JS.',
-                  'Integrated REST APIs for communication between front-end and back-end.',
-                  'Implemented new features and continuously evolved the systems.',
-                  'Bug fixing, maintenance and performance optimization of the applications.',
-                  'Interface componentization following development best practices.',
-                  'Collaboration with the back-end team to deliver solutions aligned with business requirements.',
-                  "Code versioning with Git and participation in the team's development workflow."
+                  ['Development', 'Develop and maintain web and mobile applications in React, React Native (Expo) and TypeScript.'],
+                  ['Interfaces', 'Build responsive interfaces and reusable components with Tailwind CSS and CSS-in-JS.'],
+                  ['Integration', 'Integrate REST APIs with the back-end team, shipping new features aligned with business needs.'],
+                  ['Quality', "Fix bugs and optimize application performance, working within the team's Git-based workflow."]
                 ]
               },
               {
@@ -646,7 +643,11 @@
         }
 
         function list(items) {
-          return '<ul>' + items.map(function (item) { return '<li>' + esc(item) + '</li>' }).join('') + '</ul>'
+          return '<ul>' + items.map(function (item) {
+            // [rótulo, texto] vira "<b>Rótulo:</b> texto" para agrupar os tópicos
+            if (Array.isArray(item)) return '<li><b>' + esc(item[0]) + ':</b> ' + esc(item[1]) + '</li>'
+            return '<li>' + esc(item) + '</li>'
+          }).join('') + '</ul>'
         }
 
         function render(c) {
@@ -672,6 +673,17 @@
           html += '<h2>' + esc(H.objective) + '</h2><p>' + esc(c.objective) + '</p>'
           html += '<h2>' + esc(H.summary) + '</h2><p>' + esc(c.summary) + '</p>'
 
+          html += '<h2>' + esc(H.experience) + '</h2>'
+          c.experience.forEach(function (x) {
+            html += '<div class="entry">'
+            html += '<div class="entry-head"><span class="entry-title">' + esc(x.title) + '</span><span class="entry-date">' + esc(x.date) + '</span></div>'
+            html += '<p class="role">' + esc(x.role) + '</p>'
+            if (x.text) html += '<p>' + esc(x.text) + '</p>'
+            if (x.products) html += '<p class="products"><b>' + esc(x.products.label) + ':</b> ' + esc(x.products.text) + '</p>'
+            html += list(x.bullets)
+            html += '</div>'
+          })
+
           html += '<h2>' + esc(H.education) + '</h2>'
           c.education.forEach(function (e) {
             html += '<div class="entry"><div class="entry-title">' + esc(e.title) + '</div><div class="meta">' + esc(e.note) + '</div></div>'
@@ -682,17 +694,6 @@
           html += '<h2>' + esc(H.skills) + '</h2>'
           c.skills.forEach(function (s) {
             html += '<p class="skill-row"><b>' + esc(s[0]) + ':</b> ' + esc(s[1]) + '</p>'
-          })
-
-          html += '<h2>' + esc(H.experience) + '</h2>'
-          c.experience.forEach(function (x) {
-            html += '<div class="entry">'
-            html += '<div class="entry-head"><span class="entry-title">' + esc(x.title) + '</span><span class="entry-date">' + esc(x.date) + '</span></div>'
-            html += '<p class="role">' + esc(x.role) + '</p>'
-            if (x.text) html += '<p>' + esc(x.text) + '</p>'
-            if (x.products) html += '<p class="products"><b>' + esc(x.products.label) + ':</b> ' + esc(x.products.text) + '</p>'
-            html += list(x.bullets)
-            html += '</div>'
           })
 
           html += '<h2>' + esc(H.complementary) + '</h2>' + list(c.complementary)
