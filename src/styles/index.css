@@ -179,6 +179,12 @@
     @apply border-border;
   }
 
+  /* o Tailwind v4 deixa botões com cursor padrão */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
   html {
     scroll-behavior: smooth;
     /* altura do header flutuante + uma folga curta */

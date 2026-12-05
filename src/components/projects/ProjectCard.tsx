@@ -36,6 +36,13 @@ export default function ProjectCard({ project, index, onOpen, wide = false }: Pr
     mouseY.set(py * 100)
   }
 
+  // o card inteiro abre o estudo de caso; links e botões internos seguem com a própria ação
+  const handleClick = (e: MouseEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest('a, button')) return
+    if (window.getSelection()?.toString()) return
+    onOpen()
+  }
+
   const handleMouseLeave = () => {
     mouseX.set(50)
     mouseY.set(50)
@@ -48,9 +55,11 @@ export default function ProjectCard({ project, index, onOpen, wide = false }: Pr
         <motion.article
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
+          onClick={caseStudy ? handleClick : undefined}
           className={cn(
             'surface group relative flex h-full flex-col overflow-hidden rounded-3xl ink-hover',
-            wide && 'lg:flex-row'
+            wide && 'lg:flex-row',
+            caseStudy && 'cursor-pointer'
           )}
         >
           <motion.span

@@ -232,4 +232,32 @@ export const projects: Project[] = [
 export const ownProjects = projects.filter((p) => p.kind !== 'academic')
 export const studyProjects = projects.filter((p) => p.kind === 'academic')
 
+/**
+ * Prints extras: basta soltar arquivos em `src/assets/projects/<slug>/`.
+ * O nome vira a legenda ("02-meus-carros.webp" → "Meus carros") e o número define a ordem.
+ */
+const shotFiles = import.meta.glob<string>('../assets/projects/*/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+  import: 'default',
+})
+
+export type Shot = { src: string; caption: string }
+
+export function projectShots(project: Project): Shot[] {
+  const extras = Object.entries(shotFiles)
+    .filter(([path]) => path.split('/').at(-2) === project.slug)
+    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+    .map(([path, src]) => {
+      const name = path
+        .split('/')
+        .at(-1)!
+        .replace(/\.\w+$/, '')
+        .replace(/^\d+[-_ ]*/, '')
+        .replace(/[-_]+/g, ' ')
+      return { src, caption: name.charAt(0).toUpperCase() + name.slice(1) }
+    })
+
+  return project.image ? [{ src: project.image, caption: 'Capa' }, ...extras] : extras
+}
+
 export const hasCaseStudy = (project: Project) => (project.highlights?.length ?? 0) > 0

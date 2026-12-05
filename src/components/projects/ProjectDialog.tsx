@@ -1,11 +1,11 @@
 import { ArrowUpRight, Check, Globe } from 'lucide-react'
 
 import { Github } from '@/components/icons'
+import ProjectGallery from '@/components/projects/ProjectGallery'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import TechIcon from '@/components/TechIcon'
-import { cn } from '@/lib/utils'
 import type { Project } from '@/data/projects'
 
 interface ProjectDialogProps {
@@ -21,26 +21,9 @@ export default function ProjectDialog({ project, open, onOpenChange }: ProjectDi
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
-        <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-          {/* Mídia */}
-          {project.image && (
-            <div className="relative flex items-center justify-center overflow-hidden border-b border-border bg-elevated p-4 sm:p-6 md:rounded-l-3xl md:border-r md:border-b-0">
-              <span
-                aria-hidden
-                className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,color-mix(in_oklch,var(--primary)_20%,transparent),transparent_65%)]"
-              />
-              <img
-                src={project.image}
-                alt={`Prévia do projeto ${project.name}`}
-                className={cn(
-                  'relative rounded-xl shadow-[var(--shadow-float)]',
-                  project.shot === 'mobile'
-                    ? 'max-h-[15rem] w-auto object-contain sm:max-h-[20rem] md:max-h-[26rem]'
-                    : 'w-full object-cover'
-                )}
-              />
-            </div>
-          )}
+        <div className="flex min-w-0 flex-col">
+          {/* Galeria */}
+          <ProjectGallery key={project.slug} project={project} />
 
           {/* Info */}
           <div className="flex flex-col gap-5 p-5 sm:p-7 lg:p-8">
@@ -48,7 +31,7 @@ export default function ProjectDialog({ project, open, onOpenChange }: ProjectDi
               <p className="font-mono text-[11px] tracking-[0.16em] text-primary uppercase">
                 Estudo de caso · {project.category}
               </p>
-              <DialogTitle className="text-gradient pr-10">{project.name}</DialogTitle>
+              <DialogTitle className="text-gradient">{project.name}</DialogTitle>
               <DialogDescription>{project.tagline}</DialogDescription>
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <Badge variant={project.platform === 'mobile' ? 'accent' : 'default'}>
