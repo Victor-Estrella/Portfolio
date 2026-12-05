@@ -17,6 +17,12 @@ import expo from 'devicon/icons/expo/expo-original.svg'
 import docker from 'devicon/icons/docker/docker-original.svg'
 import figma from 'devicon/icons/figma/figma-original.svg'
 import nodejs from 'devicon/icons/nodejs/nodejs-original.svg'
+import vite from 'devicon/icons/vitejs/vitejs-original.svg'
+import laravel from 'devicon/icons/laravel/laravel-original.svg'
+import php from 'devicon/icons/php/php-original.svg'
+import sqlite from 'devicon/icons/sqlite/sqlite-original.svg'
+import threejs from 'devicon/icons/threejs/threejs-original.svg'
+import blender from 'devicon/icons/blender/blender-original.svg'
 
 import { cn } from '@/lib/utils'
 
@@ -43,6 +49,12 @@ const icons = {
   docker: { src: docker },
   figma: { src: figma },
   nodejs: { src: nodejs },
+  vite: { src: vite },
+  laravel: { src: laravel },
+  php: { src: php },
+  sqlite: { src: sqlite },
+  threejs: { src: threejs, mono: true },
+  blender: { src: blender },
 } satisfies Record<string, { src: string; mono?: boolean }>
 
 export type TechIconName = keyof typeof icons

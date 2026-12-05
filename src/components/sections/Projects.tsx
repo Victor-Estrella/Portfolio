@@ -40,7 +40,7 @@ function ProjectDeck({ items, onOpen }: { items: Project[]; onOpen: (project: Pr
     return (
       <div ref={ref} className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5">
         {items.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} index={index} onOpen={() => onOpen(project)} />
+          <ProjectCard key={project.slug} project={project} index={index} onOpen={onOpen} />
         ))}
       </div>
     )
@@ -50,7 +50,7 @@ function ProjectDeck({ items, onOpen }: { items: Project[]; onOpen: (project: Pr
     <div ref={ref} className="mt-8">
       {items.map((project, i) => (
         <DeckCard key={project.slug} index={i} total={items.length} progress={progress}>
-          <ProjectCard project={project} index={i} wide onOpen={() => onOpen(project)} />
+          <ProjectCard project={project} index={i} wide onOpen={onOpen} />
         </DeckCard>
       ))}
     </div>

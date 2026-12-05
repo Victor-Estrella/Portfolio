@@ -1,5 +1,7 @@
 import enova from '@/assets/enova.webp'
 import porto from '@/assets/porto.webp'
+import enovaV2 from '@/assets/enova-v2.webp'
+import portoV2 from '@/assets/porto-v2.webp'
 import smartmottu from '@/assets/smartmottu.webp'
 import safehub from '@/assets/safehub.webp'
 import soulbalance from '@/assets/soulbalance.webp'
@@ -47,6 +49,18 @@ export type Project = {
     github?: string
     site?: string
   }
+  /** versão refeita depois; o card ganha abas "Versão 2 | Original" */
+  v2?: ProjectVersion
+}
+
+/** Campos que mudam na versão 2; os prints ficam em `src/assets/projects/<slug>-v2/`. */
+export type ProjectVersion = Pick<Project, 'tagline' | 'description' | 'image' | 'stacks' | 'highlights' | 'links'> &
+  Partial<Pick<Project, 'name' | 'category' | 'year'>>
+
+/** O projeto como aparece na versão escolhida. */
+export function projectVersion(project: Project, version: 'v2' | 'original'): Project {
+  if (version === 'original' || !project.v2) return project
+  return { ...project, ...project.v2, slug: `${project.slug}-v2`, v2: undefined }
 }
 
 export const projects: Project[] = [
@@ -115,6 +129,34 @@ export const projects: Project[] = [
       github: 'https://github.com/Victor-Estrella/Enova',
       site: 'https://enova-omega.vercel.app',
     },
+    v2: {
+      category: 'Versão 2 · Projeto pessoal',
+      year: 'Dez/2026',
+      tagline: 'A Enova refeita do zero, com cena 3D e API própria',
+      description:
+        'Refiz a Enova por conta própria depois da faculdade: front em React + Vite e API em Laravel com SQLite no lugar do Java. A página inicial ganhou uma cena 3D em que o sol cruza o céu conforme a rolagem, com turbinas e painéis modelados no Blender, e a área logada mostra produção, consumo, eficiência e alertas de manutenção.',
+      image: enovaV2,
+      stacks: [
+        { name: 'React', icon: 'react' },
+        { name: 'Vite', icon: 'vite' },
+        { name: 'TypeScript', icon: 'typescript' },
+        { name: 'Tailwind CSS', icon: 'tailwind' },
+        { name: 'Three.js', icon: 'threejs' },
+        { name: 'Laravel', icon: 'laravel' },
+        { name: 'SQLite', icon: 'sqlite' },
+        { name: 'Blender', icon: 'blender' },
+      ],
+      highlights: [
+        'Cena 3D com Three.js guiada pela rolagem, com modelos gerados no Blender por script',
+        'API em Laravel + SQLite com login por token e testes automatizados',
+        'Painel com eficiência, gráfico mensal e alertas de manutenção atrasada',
+        'Componentes próprios de select, calendário e confirmação',
+      ],
+      links: {
+        github: 'https://github.com/Victor-Estrella/Enova-V2',
+        site: 'https://enova-v2.vercel.app',
+      },
+    },
   },
   {
     slug: 'porto-seguro',
@@ -143,6 +185,35 @@ export const projects: Project[] = [
     links: {
       github: 'https://github.com/Victor-Estrella/Porto-Seguro-Challenge',
       site: 'https://challengeporto.vercel.app',
+    },
+    v2: {
+      name: 'Descomplica Auto',
+      category: 'Versão 2 · Projeto pessoal',
+      year: 'Dez/2026',
+      tagline: 'Diagnóstico preliminar do carro, com um modelo 3D clicável',
+      description:
+        'Nova versão do projeto feito para o Challenge da Porto Seguro. O motorista clica na parte do carro em um modelo 3D, descreve o sintoma e recebe causas prováveis, urgência e uma faixa de preço. O diagnóstico por regras roda numa API Laravel própria, no lugar do chatbot externo da primeira versão, e a conta guarda o histórico de cada carro e o preço médio de peças.',
+      image: portoV2,
+      stacks: [
+        { name: 'React', icon: 'react' },
+        { name: 'Vite', icon: 'vite' },
+        { name: 'TypeScript', icon: 'typescript' },
+        { name: 'Tailwind CSS', icon: 'tailwind' },
+        { name: 'Three.js', icon: 'threejs' },
+        { name: 'Laravel', icon: 'laravel' },
+        { name: 'SQLite', icon: 'sqlite' },
+        { name: 'Blender', icon: 'blender' },
+      ],
+      highlights: [
+        'Carro 3D modelado no Blender, com cada peça clicável ligada a uma parte do diagnóstico',
+        'Diagnóstico por regras na API Laravel, testado e sem depender de serviço externo',
+        'Histórico por carro, preço médio de peças e oficinas por especialidade',
+        'Login por token: cada pessoa só acessa os próprios carros',
+      ],
+      links: {
+        github: 'https://github.com/Victor-Estrella/Porto_Seguro-V2',
+        site: 'https://descomplica-v2.vercel.app',
+      },
     },
   },
   {

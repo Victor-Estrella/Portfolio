@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { motion, useMotionTemplate, useMotionValue } from 'motion/react'
 import { ArrowUpRight, BookOpen, Globe, Monitor, Smartphone } from 'lucide-react'
 
@@ -9,17 +9,20 @@ import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import TechIcon from '@/components/TechIcon'
 import { cn } from '@/lib/utils'
-import { hasCaseStudy, type Project } from '@/data/projects'
+import { hasCaseStudy, projectVersion, type Project } from '@/data/projects'
 
 interface ProjectCardProps {
   project: Project
   index: number
-  onOpen: () => void
+  /** abre o estudo de caso da versão que está na aba */
+  onOpen: (project: Project) => void
   /** `wide`: composição horizontal (usada no baralho empilhável de Projetos) */
   wide?: boolean
 }
 
-export default function ProjectCard({ project, index, onOpen, wide = false }: ProjectCardProps) {
+export default function ProjectCard({ project: base, index, onOpen, wide = false }: ProjectCardProps) {
+  const [versao, setVersao] = useState<'v2' | 'original'>('original')
+  const project = projectVersion(base, versao)
   const caseStudy = hasCaseStudy(project)
 
   // posição do mouse em % — só move o brilho (spotlight); o card não muda de tamanho nem inclina
@@ -40,7 +43,7 @@ export default function ProjectCard({ project, index, onOpen, wide = false }: Pr
   const handleClick = (e: MouseEvent<HTMLElement>) => {
     if ((e.target as HTMLElement).closest('a, button')) return
     if (window.getSelection()?.toString()) return
-    onOpen()
+    onOpen(project)
   }
 
   const handleMouseLeave = () => {
@@ -85,6 +88,7 @@ export default function ProjectCard({ project, index, onOpen, wide = false }: Pr
                   />
                 )}
                 <img
+                  key={project.image}
                   src={project.image}
                   alt={`Prévia do projeto ${project.name}`}
                   loading="lazy"
@@ -116,6 +120,25 @@ export default function ProjectCard({ project, index, onOpen, wide = false }: Pr
 
           {/* Conteúdo */}
           <div className={cn('relative z-2 flex flex-1 flex-col p-5 sm:p-6', wide && 'lg:justify-center lg:p-10')}>
+            {base.v2 && (
+              <div role="tablist" aria-label={`Versões de ${base.name}`} className="mb-4 inline-flex self-start rounded-full border border-border bg-foreground/[0.04] p-1">
+                {([['original', 'Original'], ['v2', 'Versão 2']] as const).map(([valor, rotulo]) => (
+                  <button
+                    key={valor}
+                    type="button"
+                    role="tab"
+                    aria-selected={versao === valor}
+                    onClick={() => setVersao(valor)}
+                    className={cn(
+                      'rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors',
+                      versao === valor ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    {rotulo}
+                  </button>
+                ))}
+              </div>
+            )}
             <p className="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">
               {project.category}
             </p>
@@ -166,7 +189,7 @@ export default function ProjectCard({ project, index, onOpen, wide = false }: Pr
             {(caseStudy || project.links.github || project.links.site) && (
               <div className="mt-auto flex flex-wrap items-center gap-1 pt-6">
                 {caseStudy && (
-                  <Button size="sm" variant="outline" className="mr-1" onClick={onOpen} aria-haspopup="dialog">
+                  <Button size="sm" variant="outline" className="mr-1" onClick={() => onOpen(project)} aria-haspopup="dialog">
                     <BookOpen className="size-3.5" />
                     Estudo de caso
                   </Button>
